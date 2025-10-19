@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Síndrome de Burnout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #1a202c;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.5s ease-in-out;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .slide.active {
+            display: block;
+        }
+        .presentation-container {
+            width: 90vw;
+            height: 90vh;
+            max-width: 1100px;
+            max-height: 700px;
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-content {
+            flex-grow: 1;
+            padding: 3rem;
+            overflow-y: auto;
+        }
+        .navigation {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+        .nav-button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        .nav-button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        .page-number {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 2rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+            z-index: 10;
+        }
+        .title-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+            height: 100%;
+        }
+        .content-slide {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            height: 100%;
+        }
+        .content-slide .text-content {
+            text-align: left;
+        }
+        .content-slide .image-content {
+            height: 100%;
+            max-height: 450px;
+        }
+        .content-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .prose {
+            max-width: none;
+        }
+        @media (max-width: 768px) {
+            .slide-content {
+                padding: 1.5rem;
+            }
+            .content-slide {
+                grid-template-columns: 1fr;
+            }
+            .content-slide .text-content {
+                order: 2;
+                text-align: center;
+            }
+            .content-slide .image-content {
+                order: 1;
+                max-height: 250px;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Portada -->
+        <div id="slide1" class="slide active">
+            <div class="slide-content title-slide">
+                <h1 class="text-4xl md:text-5xl font-bold text-blue-800 mb-10">Universidad Martín Lutero - Masaya</h1>
+                <p class="text-xl text-gray-700 mb-6">Presentan:</p>
+                <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-2">Manuel Esteban Tellez Martinez</h2>
+                <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-2">Rodrigo Paulo Murillo Méndez</h2>
+                <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-12">Denzell Dorian Sjogreen Martínez</h2>
+                <div class="absolute bottom-8 text-center text-gray-500">
+                    <p class="font-medium">Tema: Síndrome del Burnout</p>
+                    <p class="font-medium">Asignación: Reflexión Teológica</p>
+                    <p>19 de Octubre 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: ¿Qué es el Síndrome de Burnout? -->
+        <div id="slide2" class="slide">
+            <div class="slide-content content-slide">
+                <div class="text-content prose">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-4">1. ¿Qué es el Síndrome de Burnout?</h2>
+                    <p class="text-lg mb-4">El Síndrome de Burnout, o "del trabajador quemado", es un estado de agotamiento físico, emocional y mental causado por un estrés crónico y prolongado en el ámbito laboral.</p>
+                    <p class="text-lg">La OMS lo reconoce como un fenómeno ocupacional que impacta profundamente la salud y la calidad de vida.</p>
+                    <ul class="list-disc pl-5 mt-4 space-y-2 text-lg">
+                        <li><strong>Agotamiento extremo:</strong> Sensación de no tener más energía.</li>
+                        <li><strong>Cinismo y desapego:</strong> Actitud negativa hacia el trabajo.</li>
+                        <li><strong>Ineficacia:</strong> Sentimiento de no estar logrando nada valioso.</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <img src="https://images.pexels.com/photos/3807755/pexels-photo-3807755.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Oficinista abrumado por papeles">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Síntomas y Causas -->
+        <div id="slide3" class="slide">
+            <div class="slide-content content-slide">
+                <div class="text-content prose">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-4">2. Síntomas y Causas Principales</h2>
+                    <h3 class="text-xl font-semibold mt-6 mb-2 text-gray-800">Síntomas Clave:</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-lg">
+                        <li><strong>Físicos:</strong> Fatiga crónica, insomnio, dolores de cabeza.</li>
+                        <li><strong>Emocionales:</strong> Ansiedad, irritabilidad, apatía.</li>
+                        <li><strong>Conductuales:</strong> Aislamiento, ausentismo laboral.</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold mt-6 mb-2 text-gray-800">Causas Comunes:</h3>
+                     <ul class="list-disc pl-5 space-y-2 text-lg">
+                        <li>Cargas de trabajo excesivas.</li>
+                        <li>Falta de control y autonomía.</li>
+                        <li>Conflictos de valores y falta de reconocimiento.</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                     <img src="https://images.pexels.com/photos/5439427/pexels-photo-5439427.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Persona con dolor de cabeza por estrés">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Fases y Consecuencias -->
+        <div id="slide4" class="slide">
+            <div class="slide-content content-slide">
+                <div class="text-content prose">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-4">3. Fases y Consecuencias</h2>
+                    <p class="text-lg mb-4">El burnout es un proceso gradual que suele seguir varias etapas:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-lg">
+                        <li><strong>Fase de Entusiasmo:</strong> Altas expectativas y gran dedicación.</li>
+                        <li><strong>Fase de Estancamiento:</strong> El trabajo ya no resulta gratificante.</li>
+                        <li><strong>Fase de Frustración y Apatía:</strong> Se cuestiona la eficacia y aparece el desapego.</li>
+                        <li><strong>Fase de Agotamiento (Quemado):</strong> Colapso total.</li>
+                    </ol>
+                    <p class="text-lg mt-6">Las <strong>consecuencias</strong> pueden ser graves, afectando la salud mental, física y las relaciones personales.</p>
+                </div>
+                <div class="image-content">
+                    <img src="https://images.pexels.com/photos/5668774/pexels-photo-5668774.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Persona frustrada sentada en un escritorio">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Prevención y Manejo -->
+        <div id="slide5" class="slide">
+            <div class="slide-content content-slide">
+                <div class="text-content prose">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-4">4. Estrategias de Prevención</h2>
+                     <p class="text-lg mb-4">Prevenir y gestionar el burnout requiere un enfoque tanto individual como organizacional.</p>
+                     <h3 class="text-xl font-semibold mt-6 mb-2 text-gray-800">A Nivel Individual:</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-lg">
+                        <li><strong>Establecer límites claros</strong> y desconectar del trabajo.</li>
+                        <li><strong>Practicar el autocuidado:</strong> sueño, nutrición y ejercicio.</li>
+                        <li><strong>Buscar apoyo</strong> en otros y en profesionales.</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold mt-6 mb-2 text-gray-800">A Nivel Organizacional:</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-lg">
+                        <li>Fomentar un ambiente de trabajo positivo y de apoyo.</li>
+                        <li>Promover la flexibilidad y el equilibrio vida-trabajo.</li>
+                        <li>Reconocer y recompensar el esfuerzo.</li>
+                    </ul>
+                </div>
+                 <div class="image-content">
+                    <img src="https://images.pexels.com/photos/3992933/pexels-photo-3992933.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Persona practicando yoga para el autocuidado">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Reflexión Teológica -->
+        <div id="slide6" class="slide">
+            <div class="slide-content content-slide">
+                <div class="text-content prose">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-4">5. Reflexión Teológica</h2>
+                    <p class="text-lg mb-4">Desde una perspectiva teológica, el burnout nos invita a reflexionar sobre el propósito del trabajo y la necesidad del descanso sagrado.</p>
+                    <ul class="list-disc pl-5 mt-4 space-y-3 text-lg">
+                        <li><strong>El Mandato del Descanso (Sabbat):</strong> Dios mismo descansó, estableciendo un ritmo divino de trabajo y reposo para nuestro bienestar (Génesis 2:2-3).</li>
+                        <li><strong>Identidad más allá del Trabajo:</strong> Nuestra valía reside en ser creados a imagen de Dios, no en nuestra productividad (Génesis 1:27).</li>
+                        <li><strong>Confiar en la Providencia:</strong> Jesús nos invita a no afanarnos en exceso, sino a confiar en la provisión de Dios (Mateo 6:25-34).</li>
+                    </ul>
+                </div>
+                 <div class="image-content">
+                    <img src="https://images.pexels.com/photos/372326/pexels-photo-372326.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Biblia abierta con luz cálida">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <div class="navigation">
+        <button id="prevBtn" class="nav-button">Anterior</button>
+        <button id="nextBtn" class="nav-button">Siguiente</button>
+    </div>
+    <div id="pageNumber" class="page-number">1 / 6</div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageNumberEl = document.getElementById('pageNumber');
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            document.getElementById(`slide${n}`).classList.add('active');
+            pageNumberEl.textContent = `${n} / ${totalSlides}`;
+            
+            prevBtn.disabled = n === 1;
+            nextBtn.disabled = n === totalSlides;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides) {
+                nextBtn.click();
+            } else if (e.key === 'ArrowLeft' && currentSlide > 1) {
+                prevBtn.click();
+            }
+        });
+
+        showSlide(currentSlide);
+    </script>
+
+</body>
+</html>
+
+
+
